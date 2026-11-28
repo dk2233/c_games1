@@ -1,0 +1,33 @@
+=== Proces generacji kodu ===
+Czas generacji: 2026-11-27_01-33-28
+Model: qwen35-long
+Język: 
+Thinking: Nie # Upewnienie się że to działa lokalnie, ale lepiej przekazać flagę
+Wynik: Zapisany w plikach.
+
+=== Parametry Modelu ===
+{
+  "temperature": 0.1,
+  "top_p": 0.3,
+  "num_ctx": 65536
+}
+
+=== Pełny Prompt (w tym specyfikacja) ===
+SPECYFIKACJA WYMAGAŃ:
+- używaj C23
+- każda funkcja ma nazwę w języku angielskim
+- każda funkcja ma opis do czego służy, argumentów
+- stosuje nazwy zmiennych angielskie
+- twórz prototypy do każdej funkcji  przechowuj w plikach .h
+- każda atomowa funkcjonalność wydzielana jako osobna funkcja
+
+
+
+ZADANIE UŻYTKOWNIKA:
+stwórz grę tekstową, w stylu adventure z Unixa, która ma 10 lokacji, 15 różnych przedmiotów, ma podstawowe komendy : użyj, weź, połącz, daj, ruch za pomocą 4 kierunków, opisy lokacji tekstowe 
+
+=== Lista plików zapytanych ===
+world.h
+game.h
+parser.h
+main.c

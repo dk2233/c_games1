@@ -3,16 +3,41 @@
 
 #include "world.h"
 
-/* Function prototypes for game actions */
+/* Maximum inventory size */
+#define MAX_INVENTORY_SIZE 16
+
+/* Game state structure definition */
+typedef struct {
+    Location current_location;
+    Item inventory[MAX_INVENTORY_SIZE];
+    int inventory_count;
+} GameState;
+
+/* Initialize game state */
+void init_game_state(GameState* state);
+
+/* Move player north */
 void move_player_north(GameState* state);
+
+/* Move player south */
 void move_player_south(GameState* state);
+
+/* Move player east */
 void move_player_east(GameState* state);
+
+/* Move player west */
 void move_player_west(GameState* state);
-void take_item_from_location(GameState* state, const char* item_name);
-void drop_item_to_location(GameState* state, const char* item_name);
-void use_item(GameState* state, const char* item_name);
-void combine_items(GameState* state, const char* item1, const char* item2);
-void give_item_to_player(GameState* state, const char* item_name);
+
+/* Print location description */
 void print_location_description(const Location* loc);
+
+/* Add item to inventory */
+int add_item_to_inventory(GameState* state, const char* item_name);
+
+/* Remove item from inventory */
+bool remove_item_from_inventory(GameState* state, const char* item_name);
+
+/* Print inventory */
+void print_inventory(const GameState* state);
 
 #endif /* GAME_H */

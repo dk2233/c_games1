@@ -1,0 +1,120 @@
+#include "game.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Initialize game state */
+void init_game_state(GameState* state) {
+    /* Get start location (ID 0) and copy to current_location */
+    Location* start_loc = get_location_by_id(0);
+    if (start_loc) {
+        state->current_location = *start_loc;
+    }
+    
+    /* Initialize inventory count */
+    state->inventory_count = 0;
+}
+
+/* Move player north */
+void move_player_north(GameState* state) {
+    Location* current = &state->current_location;
+    if (current->exit_north != -1) {
+        Location* next = get_location_by_id(current->exit_north);
+        if (next) {
+            state->current_location = *next;
+            print_location_description(&state->current_location);
+        }
+    } else {
+        printf("You cannot go north there.\n");
+    }
+}
+
+/* Move player south */
+void move_player_south(GameState* state) {
+    Location* current = &state->current_location;
+    if (current->exit_south != -1) {
+        Location* next = get_location_by_id(current->exit_south);
+        if (next) {
+            state->current_location = *next;
+            print_location_description(&state->current_location);
+        }
+    } else {
+        printf("You cannot go south there.\n");
+    }
+}
+
+/* Move player east */
+void move_player_east(GameState* state) {
+    Location* current = &state->current_location;
+    if (current->exit_east != -1) {
+        Location* next = get_location_by_id(current->exit_east);
+        if (next) {
+            state->current_location = *next;
+            print_location_description(&state->current_location);
+        }
+    } else {
+        printf("You cannot go east there.\n");
+    }
+}
+
+/* Move player west */
+void move_player_west(GameState* state) {
+    Location* current = &state->current_location;
+    if (current->exit_west != -1) {
+        Location* next = get_location_by_id(current->exit_west);
+        if (next) {
+            state->current_location = *next;
+            print_location_description(&state->current_location);
+        }
+    } else {
+        printf("You cannot go west there.\n");
+    }
+}
+
+/* Print location description */
+void print_location_description(const Location* loc) {
+    if (loc) {
+        printf("%s\n", loc->description);
+    }
+}
+
+/* Add item to inventory */
+int add_item_to_inventory(GameState* state, const char* item_name) {
+    for (int i = 0; i < MAX_INVENTORY_SIZE; i++) {
+        if (state->inventory[i].name[0] == '\0') {
+            /* Found empty slot */
+            strcpy(state->inventory[i].name, item_name);
+            state->inventory_count++;
+            return i;
+        }
+    }
+    printf("Inventory is full!\n");
+    return -1;
+}
+
+/* Remove item from inventory */
+bool remove_item_from_inventory(GameState* state, const char* item_name) {
+    for (int i = 0; i < state->inventory_count; i++) {
+        if (strcmp(state->inventory[i].name, item_name) == 0) {
+            /* Shift remaining items down */
+            for (int j = i; j < state->inventory_count - 1; j++) {
+                state->inventory[j] = state->inventory[j + 1];
+            }
+            state->inventory_count--;
+            return true;
+        }
+    }
+    return false;
+}
+
+/* Print inventory */
+void print_inventory(const GameState* state) {
+    if (state->inventory_count == 0) {
+        printf("Your inventory is empty.\n");
+    } else {
+        printf("You are carrying:\n");
+        for (int i = 0; i < state->inventory_count; i++) {
+            printf(" - %s\n", state->inventory[i].name);
+        }
+    }
+}

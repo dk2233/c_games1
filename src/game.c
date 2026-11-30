@@ -118,3 +118,21 @@ void print_inventory(const GameState* state) {
         }
     }
 }
+
+/* Display help menu */
+void display_help(void) {
+    printf("Available commands:\n");
+    printf("  north, south, east, west - Move in direction\n");
+    printf("  look                      - Show current location description\n");
+    printf("  inventory                 - Show current items\n");
+    printf("  take <item>               - Pick up item\n");
+    printf("  drop <item>               - Drop item\n");
+    printf("  help                      - Show this help\n");
+}
+
+/* Display current location description */
+void display_location_description(const Location* loc) {
+    if (loc) {
+        printf("%s\n", loc->description);
+    }
+}

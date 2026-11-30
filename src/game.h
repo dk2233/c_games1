@@ -40,4 +40,7 @@ bool remove_item_from_inventory(GameState* state, const char* item_name);
 /* Print inventory */
 void print_inventory(const GameState* state);
 
+/* Display help menu */
+void display_help(void);
+
 #endif /* GAME_H */

@@ -35,16 +35,16 @@ int main(void) {
         /* Simple command parsing */
         if (strncmp(buffer, "help ", 4) == 0 || strncmp(buffer, "?", 1) == 0) {
             display_help();
+        } else if (strncmp(buffer, "look", 4) == 0) {
+            print_location_description(&state.current_location);
         } else if (strncmp(buffer, "take ", 4) == 0 || strncmp(buffer, "get ", 3) == 0) {
             strcpy(command, buffer + 5);
             parse_item_command(&state, "take", command);
         } else if (strncmp(buffer, "drop ", 4) == 0 || strncmp(buffer, "put ", 3) == 0) {
             strcpy(command, buffer + 5);
             parse_item_command(&state, "drop", command);
-        } else if (strncmp(buffer, "inv", 3) == 0 || strncmp(buffer, "inventory", 8) == 0) {
+        } else if (strncmp(buffer, "inv", 3) == 0 || strncmp(buffer, "inventory", 9) == 0) {
             print_inventory(&state);
-        } else if (strncmp(buffer, "look", 4) == 0) {
-            print_location_description(&state.current_location);
         } else if (strncmp(buffer, "north", 5) == 0 || strncmp(buffer, "n", 1) == 0) {
             parse_direction_command(&state, "north");
         } else if (strncmp(buffer, "south", 5) == 0 || strncmp(buffer, "s", 1) == 0) {

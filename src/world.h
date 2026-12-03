@@ -4,6 +4,9 @@
 #include <stddef.h>
 #include <stdbool.h>
 
+/* Maximum inventory size */
+#define MAX_INVENTORY_SIZE 16
+
 /* Maximum number of locations in the world */
 #define MAX_LOCATIONS 16
 
@@ -33,10 +36,19 @@ typedef struct {
     Item items[MAX_ITEMS_PER_LOCATION];
 } Location;
 
+/* Game state structure definition */
+typedef struct {
+    Location current_location;
+    Item inventory[MAX_INVENTORY_SIZE];
+    int inventory_count;
+} GameState;
 /* Function to initialize world data */
 void init_world_data(void);
 
 /* Get location by ID - returns pointer to global locations array */
 Location* get_location_by_id(int id);
+
+/* Get current location from game state */
+const Location* get_current_location(const GameState* state);
 
 #endif /* WORLD_H */

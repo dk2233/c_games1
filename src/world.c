@@ -1,14 +1,11 @@
 #include "world.h"
-#include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-
+#include "game.h"
 /* Global static array for locations - initialized once */
 static Location g_locations[MAX_LOCATIONS];
 
-/* Function to initialize world data */
+/* Initialize world data with all locations and items */
 void init_world_data(void) {
-    /* Initialize Locations (10 locations) */
     int loc_id = 0;
     
     /* Location 0: Start */
@@ -194,4 +191,9 @@ Location* get_location_by_id(int id) {
         return &g_locations[id];
     }
     return NULL;
+}
+
+/* Get current location from game state */
+const Location* get_current_location(const GameState* state) {
+    return &state->current_location;
 }

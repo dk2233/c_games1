@@ -1,9 +1,9 @@
 #include "parser.h"
-#include "world.h"
+#include "game.h"
 #include <stdio.h>
 #include <string.h>
 
-/* Parse direction command */
+/* Parse direction command and execute movement */
 void parse_direction_command(GameState* state, const char* direction) {
     if (strcmp(direction, "north") == 0 || strcmp(direction, "n") == 0) {
         move_player_north(state);
@@ -18,7 +18,7 @@ void parse_direction_command(GameState* state, const char* direction) {
     }
 }
 
-/* Parse item command */
+/* Parse item command for take/drop actions */
 void parse_item_command(GameState* state, const char* action, const char* item_name) {
     if (strcmp(action, "take") == 0 || strcmp(action, "get") == 0) {
         /* Check if item is in current location */
@@ -28,6 +28,7 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
             strcpy(state->inventory[state->inventory_count].name, item_ptr->name);
             state->inventory[state->inventory_count].is_consumable = item_ptr->is_consumable;
             state->inventory[state->inventory_count].id = item_ptr->id;
+            state->inventory[state->inventory_count].description[0] = '\0';
             state->inventory_count++;
             printf("You took %s.\n", item_name);
         } else {
@@ -41,6 +42,7 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
             strcpy(state->current_location.items[state->current_location.item_count].name, item_ptr->name);
             state->current_location.items[state->current_location.item_count].is_consumable = item_ptr->is_consumable;
             state->current_location.items[state->current_location.item_count].id = item_ptr->id;
+            state->current_location.items[state->current_location.item_count].description[0] = '\0';
             state->current_location.item_count++;
             printf("You dropped %s.\n", item_name);
         } else {
@@ -51,7 +53,7 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
     }
 }
 
-/* Find item in inventory by name */
+/* Find item in inventory by name - returns index or -1 if not found */
 int find_item_in_inventory(const GameState* state, const char* item_name) {
     for (int i = 0; i < state->inventory_count; i++) {
         if (strcmp(state->inventory[i].name, item_name) == 0) {
@@ -61,7 +63,7 @@ int find_item_in_inventory(const GameState* state, const char* item_name) {
     return -1;
 }
 
-/* Find item in location by name */
+/* Find item in location by name - returns index or -1 if not found */
 int find_item_in_location(const Location* loc, const char* item_name) {
     for (int i = 0; i < loc->item_count; i++) {
         if (strcmp(loc->items[i].name, item_name) == 0) {

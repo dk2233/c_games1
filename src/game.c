@@ -3,9 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Initialize game state */
+/* Initialize game state with start location and empty inventory */
 void init_game_state(GameState* state) {
-    /* Get start location (ID 0) and copy to current_location */
     Location* start_loc = get_location_by_id(0);
     if (start_loc) {
         state->current_location = *start_loc;
@@ -15,7 +14,7 @@ void init_game_state(GameState* state) {
     state->inventory_count = 0;
 }
 
-/* Move player north */
+/* Move player north to next location */
 void move_player_north(GameState* state) {
     Location* current = &state->current_location;
     if (current->exit_north != -1) {
@@ -29,7 +28,7 @@ void move_player_north(GameState* state) {
     }
 }
 
-/* Move player south */
+/* Move player south to next location */
 void move_player_south(GameState* state) {
     Location* current = &state->current_location;
     if (current->exit_south != -1) {
@@ -43,7 +42,7 @@ void move_player_south(GameState* state) {
     }
 }
 
-/* Move player east */
+/* Move player east to next location */
 void move_player_east(GameState* state) {
     Location* current = &state->current_location;
     if (current->exit_east != -1) {
@@ -57,7 +56,7 @@ void move_player_east(GameState* state) {
     }
 }
 
-/* Move player west */
+/* Move player west to next location */
 void move_player_west(GameState* state) {
     Location* current = &state->current_location;
     if (current->exit_west != -1) {
@@ -71,14 +70,14 @@ void move_player_west(GameState* state) {
     }
 }
 
-/* Print location description */
+/* Print current location description */
 void print_location_description(const Location* loc) {
     if (loc) {
         printf("%s\n", loc->description);
     }
 }
 
-/* Add item to inventory */
+/* Add item to inventory if slot available */
 int add_item_to_inventory(GameState* state, const char* item_name) {
     for (int i = 0; i < MAX_INVENTORY_SIZE; i++) {
         if (state->inventory[i].name[0] == '\0') {
@@ -92,7 +91,7 @@ int add_item_to_inventory(GameState* state, const char* item_name) {
     return -1;
 }
 
-/* Remove item from inventory */
+/* Remove item from inventory by name */
 bool remove_item_from_inventory(GameState* state, const char* item_name) {
     for (int i = 0; i < state->inventory_count; i++) {
         if (strcmp(state->inventory[i].name, item_name) == 0) {
@@ -107,7 +106,7 @@ bool remove_item_from_inventory(GameState* state, const char* item_name) {
     return false;
 }
 
-/* Print inventory */
+/* Print current inventory contents */
 void print_inventory(const GameState* state) {
     if (state->inventory_count == 0) {
         printf("Your inventory is empty.\n");
@@ -119,7 +118,7 @@ void print_inventory(const GameState* state) {
     }
 }
 
-/* Display help menu */
+/* Display help menu with all available commands */
 void display_help(void) {
     printf("Available commands:\n");
     printf("  north, south, east, west - Move in direction\n");
@@ -128,11 +127,4 @@ void display_help(void) {
     printf("  take <item>               - Pick up item\n");
     printf("  drop <item>               - Drop item\n");
     printf("  help                      - Show this help\n");
-}
-
-/* Display current location description */
-void display_location_description(const Location* loc) {
-    if (loc) {
-        printf("%s\n", loc->description);
-    }
 }

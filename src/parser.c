@@ -25,10 +25,13 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
         int loc_idx = find_item_in_location(&state->current_location, item_name);
         if (loc_idx != -1) {
             Item* item_ptr = &state->current_location.items[loc_idx];
+            /* Copy ALL fields including type and target_door */
             strcpy(state->inventory[state->inventory_count].name, item_ptr->name);
+            strcpy(state->inventory[state->inventory_count].description, item_ptr->description);
             state->inventory[state->inventory_count].is_consumable = item_ptr->is_consumable;
             state->inventory[state->inventory_count].id = item_ptr->id;
-            state->inventory[state->inventory_count].description[0] = '\0';
+            state->inventory[state->inventory_count].type = item_ptr->type;
+            state->inventory[state->inventory_count].target_door = item_ptr->target_door;
             state->inventory_count++;
             printf("You took %s.\n", item_name);
         } else {
@@ -39,10 +42,13 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
         int inv_idx = find_item_in_inventory(state, item_name);
         if (inv_idx != -1) {
             Item* item_ptr = &state->inventory[inv_idx];
+            /* Copy ALL fields including type and target_door */
             strcpy(state->current_location.items[state->current_location.item_count].name, item_ptr->name);
+            strcpy(state->current_location.items[state->current_location.item_count].description, item_ptr->description);
             state->current_location.items[state->current_location.item_count].is_consumable = item_ptr->is_consumable;
             state->current_location.items[state->current_location.item_count].id = item_ptr->id;
-            state->current_location.items[state->current_location.item_count].description[0] = '\0';
+            state->current_location.items[state->current_location.item_count].type = item_ptr->type;
+            state->current_location.items[state->current_location.item_count].target_door = item_ptr->target_door;
             state->current_location.item_count++;
             printf("You dropped %s.\n", item_name);
         } else {

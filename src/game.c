@@ -9,7 +9,7 @@ void init_game_state(GameState* state) {
     if (start_loc) {
         state->current_location = *start_loc;
     }
-    
+
     /* Initialize inventory count */
     state->inventory_count = 0;
 }
@@ -113,7 +113,8 @@ void print_inventory(const GameState* state) {
     } else {
         printf("You are carrying:\n");
         for (int i = 0; i < state->inventory_count; i++) {
-            printf(" - %s\n", state->inventory[i].name);
+            const char* type_str = get_item_type_string(state->inventory[i].type);
+            printf(" - [%s] %s\n", type_str, state->inventory[i].name);
         }
     }
 }
@@ -122,9 +123,10 @@ void print_inventory(const GameState* state) {
 void display_help(void) {
     printf("Available commands:\n");
     printf("  north, south, east, west - Move in direction\n");
-    printf("  look                      - Show current location description\n");
+    printf("  look                      - Show current location description and items here\n");
     printf("  inventory                 - Show current items\n");
     printf("  take <item>               - Pick up item\n");
     printf("  drop <item>               - Drop item\n");
     printf("  help                      - Show this help\n");
+    printf("\nTip: Type 'search' to look for hidden items, or 'spawn' to create random items!\n");
 }

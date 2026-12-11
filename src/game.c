@@ -123,10 +123,12 @@ void print_inventory(const GameState* state) {
 void display_help(void) {
     printf("Available commands:\n");
     printf("  north, south, east, west - Move in direction\n");
-    printf("  look                      - Show current location description and items here\n");
-    printf("  inventory                 - Show current items\n");
+    printf("  look, l                   - Show current location description and items here\n");
+    printf("  search, se                - Look for hidden items\n");
+    printf("  inventory, inv            - Show current items\n");
     printf("  take <item>               - Pick up item\n");
-    printf("  drop <item>               - Drop item\n");
-    printf("  help                      - Show this help\n");
-    printf("\nTip: Type 'search' to look for hidden items, or 'spawn' to create random items!\n");
+    printf("  drop <item>, put <item>   - Drop item\n");
+    printf("  spawn                     - Create random items\n");
+    printf("  debug                     - Show item distribution\n");
+    printf("  help, ?                   - Show this help\n");
 }

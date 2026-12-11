@@ -34,10 +34,19 @@ int main(void) {
         /* Simple command parsing - check longer commands FIRST to avoid partial matches */
         if (strncmp(buffer, "help ", 4) == 0 || strncmp(buffer, "?", 1) == 0) {
             display_help();
+        } else if (strncmp(buffer, "l", 1) == 0 && strlen(buffer) >= 1) {
+            /* Shortcut: 'l' means look */
+            print_location_description(&state.current_location);
+            search_location(&state.current_location);
         } else if (strncmp(buffer, "look", 4) == 0) {
             print_location_description(&state.current_location);
 
             /* Also search for hidden items in the current location */
+            search_location(&state.current_location);
+        } else if (strncmp(buffer, "se", 2) == 0 && strlen(buffer) >= 1) {
+            /* Shortcut: 'se' means search */
+            search_location(&state.current_location);
+        } else if (strncmp(buffer, "search", 6) == 0) {
             search_location(&state.current_location);
         } else if (strncmp(buffer, "take ", 4) == 0 || strncmp(buffer, "get ", 3) == 0) {
             strcpy(command, buffer + 5);
@@ -72,7 +81,7 @@ int main(void) {
         } else if (strncmp(buffer, "w", 1) == 0) {
             parse_direction_command(&state, "west");
         } else {
-            printf("Unknown command. Try 'north', 'south', 'east', 'west', 'take <item>', 'drop <item>', 'inv', 'look', 'search', 'spawn', 'debug' or 'help'.\n");
+            printf("Unknown command. Try 'north', 'south', 'east', 'west', 'take <item>', 'drop <item>', 'inv', 'look', 'l', 'search', 'se', 'spawn', 'debug' or 'help'.\n");
         }
     }
 

@@ -2,6 +2,7 @@
 #include "game.h"
 #include <stdio.h>
 #include <string.h>
+#include "tools.h"
 
 /* Parse direction command and execute movement */
 void parse_direction_command(GameState* state, const char* direction) {
@@ -59,22 +60,88 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
     }
 }
 
-/* Find item in inventory by name - returns index or -1 if not found */
+/* Find item in inventory by name - supports partial matching (case-insensitive)
+   Returns index or -1 if not found */
 int find_item_in_inventory(const GameState* state, const char* item_name) {
+    char search_pattern[64];
+    strcpy(search_pattern, item_name);
+    strlower(search_pattern);
+    
     for (int i = 0; i < state->inventory_count; i++) {
-        if (strcmp(state->inventory[i].name, item_name) == 0) {
+        if (state->inventory[i].name[0] == '\0') continue;
+        
+        char item_copy[MAX_STRING_LENGTH];
+        strncpy(item_copy, state->inventory[i].name, sizeof(item_copy) - 1);
+        strlower(item_copy);
+        
+        /* First: exact match */
+        if (strcmp(item_copy, search_pattern) == 0) {
             return i;
         }
+        
+        /* Second: check if input matches at word boundaries */
+        {
+            char* match = strstr(item_copy, search_pattern);
+            if (match != NULL && strlen(search_pattern) > 0) {
+                int rel_pos = match - item_copy;
+                
+                /* Check boundary before (must be space/hyphen/_ or start of string) */
+                if (rel_pos == 0 || 
+                    (item_copy[rel_pos - 1] == ' ' || item_copy[rel_pos - 1] == '-' || item_copy[rel_pos - 1] == '_')) {
+                    int word_len = strlen(search_pattern);
+                    /* Check boundary after */
+                    if (rel_pos + word_len >= (int)strlen(item_copy) || 
+                        (item_copy[rel_pos + word_len] == ' ' || item_copy[rel_pos + word_len] == '-' || item_copy[rel_pos + word_len] == '_')) {
+                        return i;
+                    }
+                }
+            }
+        }
     }
+    
+    /* No match found */
     return -1;
 }
 
-/* Find item in location by name - returns index or -1 if not found */
+/* Find item in location by name - supports partial matching (case-insensitive)
+   Returns index or -1 if not found */
 int find_item_in_location(const Location* loc, const char* item_name) {
+    char search_pattern[64];
+    
+    /* Create lowercase pattern for partial matching */
+    strcpy(search_pattern, item_name);
+    strlower(search_pattern);
+    
     for (int i = 0; i < loc->item_count; i++) {
-        if (strcmp(loc->items[i].name, item_name) == 0) {
+        char item_copy[MAX_STRING_LENGTH];
+        strncpy(item_copy, loc->items[i].name, sizeof(item_copy) - 1);
+        strlower(item_copy);
+        
+        /* First: exact match */
+        if (strcmp(item_copy, search_pattern) == 0) {
             return i;
         }
+        
+        /* Second: check if input matches at word boundaries */
+        {
+            char* match = strstr(item_copy, search_pattern);
+            if (match != NULL && strlen(search_pattern) > 0) {
+                int rel_pos = match - item_copy;
+                
+                /* Check boundary before */
+                if (rel_pos == 0 || 
+                    (item_copy[rel_pos - 1] == ' ' || item_copy[rel_pos - 1] == '-' || item_copy[rel_pos - 1] == '_')) {
+                    int word_len = strlen(search_pattern);
+                    /* Check boundary after */
+                    if (rel_pos + word_len >= (int)strlen(item_copy) || 
+                        (item_copy[rel_pos + word_len] == ' ' || item_copy[rel_pos + word_len] == '-' || item_copy[rel_pos + word_len] == '_')) {
+                        return i;
+                    }
+                }
+            }
+        }
     }
+    
+    /* No match found */
     return -1;
 }

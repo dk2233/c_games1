@@ -1,7 +1,8 @@
 #include "game.h"
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
+#include "tools.h"
+
 
 /* Initialize game state with start location and empty inventory */
 void init_game_state(GameState* state) {
@@ -81,8 +82,13 @@ void print_location_description(const Location* loc) {
 int add_item_to_inventory(GameState* state, const char* item_name) {
     for (int i = 0; i < MAX_INVENTORY_SIZE; i++) {
         if (state->inventory[i].name[0] == '\0') {
-            /* Found empty slot */
+            /* Found empty slot - initialize all fields properly */
             strcpy(state->inventory[i].name, item_name);
+            state->inventory[i].description[0] = '\0';
+            state->inventory[i].is_consumable = false;
+            state->inventory[i].id = -1;
+            state->inventory[i].type = ITEM_TYPE_GENERIC;
+            state->inventory[i].target_door = -1;
             state->inventory_count++;
             return i;
         }
@@ -93,8 +99,35 @@ int add_item_to_inventory(GameState* state, const char* item_name) {
 
 /* Remove item from inventory by name */
 bool remove_item_from_inventory(GameState* state, const char* item_name) {
+    char search_pattern[64];
+    /* Create lowercase pattern with wildcards for partial matching */
+    strcpy(search_pattern, item_name);
+    strlower(search_pattern);
+    
+    /* Replace spaces and underscores with wildcards */
+    for (char* p = search_pattern; *p; p++) {
+        if (*p == ' ' || *p == '_') {
+            *p = '*';
+        }
+    }
+    
+    /* Build full wildcard pattern: *pattern* */
+    char full_pattern[MAX_STRING_LENGTH];
+    strcpy(full_pattern, "*");
+    strcat(full_pattern, search_pattern);
+    strcat(full_pattern, "*");
+    
     for (int i = 0; i < state->inventory_count; i++) {
-        if (strcmp(state->inventory[i].name, item_name) == 0) {
+        if (state->inventory[i].name[0] == '\0') continue;
+        
+        char item_copy[MAX_STRING_LENGTH];
+        strncpy(item_copy, state->inventory[i].name, sizeof(item_copy) - 1);
+        item_copy[sizeof(item_copy) - 1] = '\0';
+        
+        /* Make item name lowercase for comparison */
+        strlower(item_copy);
+        
+        if (strstr(item_copy, full_pattern) != NULL) {
             /* Shift remaining items down */
             for (int j = i; j < state->inventory_count - 1; j++) {
                 state->inventory[j] = state->inventory[j + 1];

@@ -4,72 +4,81 @@
 #include "tools.h"
 
 
-/* Initialize game state with start location and empty inventory */
+/* Initialize game state with start location pointer and empty inventory */
 void init_game_state(GameState* state) {
     Location* start_loc = get_location_by_id(0);
     if (start_loc) {
-        state->current_location = *start_loc;
+        state->current_location_ptr = start_loc;  /* Store pointer, not copy */
+        state->current_location_id = 0;
+    } else {
+        state->current_location_ptr = NULL;
+        state->current_location_id = -1;
     }
 
     /* Initialize inventory count */
     state->inventory_count = 0;
 }
 
+
 /* Move player north to next location */
 void move_player_north(GameState* state) {
-    Location* current = &state->current_location;
-    if (current->exit_north != -1) {
-        Location* next = get_location_by_id(current->exit_north);
+    if (state->current_location_ptr && state->current_location_ptr->exit_north != -1) {
+        Location* next = get_location_by_id(state->current_location_ptr->exit_north);
         if (next) {
-            state->current_location = *next;
-            print_location_description(&state->current_location);
+            state->current_location_ptr = next;  /* Update pointer directly */
+            state->current_location_id = next - g_locations;  /* Calculate index from pointer */
+            print_location_description(next);
         }
     } else {
         printf("You cannot go north there.\n");
     }
 }
 
+
 /* Move player south to next location */
 void move_player_south(GameState* state) {
-    Location* current = &state->current_location;
-    if (current->exit_south != -1) {
-        Location* next = get_location_by_id(current->exit_south);
+    if (state->current_location_ptr && state->current_location_ptr->exit_south != -1) {
+        Location* next = get_location_by_id(state->current_location_ptr->exit_south);
         if (next) {
-            state->current_location = *next;
-            print_location_description(&state->current_location);
+            state->current_location_ptr = next;  /* Update pointer directly */
+            state->current_location_id = next - g_locations;  /* Calculate index from pointer */
+            print_location_description(next);
         }
     } else {
         printf("You cannot go south there.\n");
     }
 }
 
+
 /* Move player east to next location */
 void move_player_east(GameState* state) {
-    Location* current = &state->current_location;
-    if (current->exit_east != -1) {
-        Location* next = get_location_by_id(current->exit_east);
+    if (state->current_location_ptr && state->current_location_ptr->exit_east != -1) {
+        Location* next = get_location_by_id(state->current_location_ptr->exit_east);
         if (next) {
-            state->current_location = *next;
-            print_location_description(&state->current_location);
+            state->current_location_ptr = next;  /* Update pointer directly */
+            state->current_location_id = next - g_locations;  /* Calculate index from pointer */
+            print_location_description(next);
         }
     } else {
         printf("You cannot go east there.\n");
     }
 }
 
+
 /* Move player west to next location */
 void move_player_west(GameState* state) {
-    Location* current = &state->current_location;
-    if (current->exit_west != -1) {
-        Location* next = get_location_by_id(current->exit_west);
+    if (state->current_location_ptr && state->current_location_ptr->exit_west != -1) {
+        Location* next = get_location_by_id(state->current_location_ptr->exit_west);
         if (next) {
-            state->current_location = *next;
-            print_location_description(&state->current_location);
+            state->current_location_ptr = next;  /* Update pointer directly */
+            state->current_location_id = next - g_locations;  /* Calculate index from pointer */
+            print_location_description(next);
         }
     } else {
         printf("You cannot go west there.\n");
     }
 }
+
 
 /* Print current location description */
 void print_location_description(const Location* loc) {
@@ -77,6 +86,7 @@ void print_location_description(const Location* loc) {
         printf("%s\n", loc->description);
     }
 }
+
 
 /* Add item to inventory if slot available */
 int add_item_to_inventory(GameState* state, const char* item_name) {
@@ -96,6 +106,7 @@ int add_item_to_inventory(GameState* state, const char* item_name) {
     printf("Inventory is full!\n");
     return -1;
 }
+
 
 /* Remove item from inventory by name */
 bool remove_item_from_inventory(GameState* state, const char* item_name) {
@@ -156,6 +167,7 @@ bool remove_item_from_inventory(GameState* state, const char* item_name) {
     return false;
 }
 
+
 /* Print current inventory contents */
 void print_inventory(const GameState* state) {
     if (state->inventory_count == 0) {
@@ -168,6 +180,7 @@ void print_inventory(const GameState* state) {
         }
     }
 }
+
 
 /* Display help menu with all available commands */
 void display_help(void) {

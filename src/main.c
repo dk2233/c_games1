@@ -15,7 +15,7 @@ int main(void) {
     init_game_state(&state);
 
     printf("Welcome to the text adventure!\n\n");
-    print_location_description(&state.current_location);
+    print_location_description(state.current_location_ptr);
 
     char buffer[256];
     char command[64];
@@ -36,18 +36,18 @@ int main(void) {
             display_help();
         } else if (strncmp(buffer, "l", 1) == 0 && strlen(buffer) >= 1) {
             /* Shortcut: 'l' means look */
-            print_location_description(&state.current_location);
-            search_location(&state.current_location);
+            print_location_description(state.current_location_ptr);
+            search_location(state.current_location_ptr);
         } else if (strncmp(buffer, "look", 4) == 0) {
-            print_location_description(&state.current_location);
+            print_location_description(state.current_location_ptr);
 
             /* Also search for hidden items in the current location */
-            search_location(&state.current_location);
+            search_location(state.current_location_ptr);
         } else if (strncmp(buffer, "se", 2) == 0 && strlen(buffer) >= 1) {
             /* Shortcut: 'se' means search */
-            search_location(&state.current_location);
+            search_location(state.current_location_ptr);
         } else if (strncmp(buffer, "search", 6) == 0) {
-            search_location(&state.current_location);
+            search_location(state.current_location_ptr);
         } else if (strncmp(buffer, "take ", 4) == 0 || strncmp(buffer, "get ", 3) == 0) {
             strcpy(command, buffer + 5);
             parse_item_command(&state, "take", command);
@@ -65,7 +65,7 @@ int main(void) {
         } else if (strncmp(buffer, "west", 4) == 0) {
             parse_direction_command(&state, "west");
         } else if (strncmp(buffer, "search", 6) == 0) {
-            search_location(&state.current_location);
+            search_location(state.current_location_ptr);
         } else if (strncmp(buffer, "spawn", 5) == 0) {
             /* Spawn a random item at current location */
             spawn_random_item_at_player(&state);

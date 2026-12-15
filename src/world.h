@@ -49,7 +49,8 @@ typedef struct {
 
 /* Game state structure definition */
 typedef struct {
-    Location current_location;
+    Location* current_location_ptr;  /* Pointer to global location data */
+    int current_location_id;         /* Which global location this points to */
     Item inventory[MAX_INVENTORY_SIZE];
     int inventory_count;
 } GameState;
@@ -63,12 +64,11 @@ void init_world_data(void);
 /* Get location by ID - returns pointer to global locations array */
 Location* get_location_by_id(int id);
 
-/* Get current location from game state */
-Location* get_current_location(const GameState* state);
+/* External declaration for global locations array */
+extern Location g_locations[];
 
 /* Initialize random number generator (call once at startup) */
 void init_random_items(void);
-
 /* Generate a random subset of items for a location */
 void generate_random_items_for_location(Location* loc, int count);
 

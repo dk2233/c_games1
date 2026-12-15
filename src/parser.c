@@ -23,10 +23,10 @@ void parse_direction_command(GameState* state, const char* direction) {
 void parse_item_command(GameState* state, const char* action, const char* item_name) {
     if (strcmp(action, "take") == 0 || strcmp(action, "get") == 0) {
         /* Check if item is in current location */
-        int loc_idx = find_item_in_location(&state->current_location, item_name);
+        int loc_idx = find_item_in_location(state->current_location_ptr, item_name);
         if (loc_idx != -1) {
-            Item* item_ptr = &state->current_location.items[loc_idx];
-            /* Copy ALL fields including type and target_door */
+            Item* item_ptr = &state->current_location_ptr->items[loc_idx];
+            /* Move item from location to inventory instead of copying */
             strcpy(state->inventory[state->inventory_count].name, item_ptr->name);
             strcpy(state->inventory[state->inventory_count].description, item_ptr->description);
             state->inventory[state->inventory_count].is_consumable = item_ptr->is_consumable;
@@ -36,13 +36,13 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
             state->inventory_count++;
             
             /* Remove item from location by shifting remaining items down */
-            for (int i = loc_idx; i < state->current_location.item_count - 1; i++) {
-                state->current_location.items[i] = state->current_location.items[i + 1];
+            for (int i = loc_idx; i < state->current_location_ptr->item_count - 1; i++) {
+                state->current_location_ptr->items[i] = state->current_location_ptr->items[i + 1];
             }
-            state->current_location.item_count--;
+            state->current_location_ptr->item_count--;
             
             /* Reset the now-empty slot at the end to avoid stale data */
-            memset(&state->current_location.items[state->current_location.item_count], 0, sizeof(Item));
+            memset(&state->current_location_ptr->items[state->current_location_ptr->item_count], 0, sizeof(Item));
             
             printf("You took %s.\n", item_name);
         } else {
@@ -53,14 +53,14 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
         int inv_idx = find_item_in_inventory(state, item_name);
         if (inv_idx != -1) {
             Item* item_ptr = &state->inventory[inv_idx];
-            /* Copy ALL fields including type and target_door */
-            strcpy(state->current_location.items[state->current_location.item_count].name, item_ptr->name);
-            strcpy(state->current_location.items[state->current_location.item_count].description, item_ptr->description);
-            state->current_location.items[state->current_location.item_count].is_consumable = item_ptr->is_consumable;
-            state->current_location.items[state->current_location.item_count].id = item_ptr->id;
-            state->current_location.items[state->current_location.item_count].type = item_ptr->type;
-            state->current_location.items[state->current_location.item_count].target_door = item_ptr->target_door;
-            state->current_location.item_count++;
+            /* Add item to location pointer's array directly */
+            strcpy(state->current_location_ptr->items[state->current_location_ptr->item_count].name, item_ptr->name);
+            strcpy(state->current_location_ptr->items[state->current_location_ptr->item_count].description, item_ptr->description);
+            state->current_location_ptr->items[state->current_location_ptr->item_count].is_consumable = item_ptr->is_consumable;
+            state->current_location_ptr->items[state->current_location_ptr->item_count].id = item_ptr->id;
+            state->current_location_ptr->items[state->current_location_ptr->item_count].type = item_ptr->type;
+            state->current_location_ptr->items[state->current_location_ptr->item_count].target_door = item_ptr->target_door;
+            state->current_location_ptr->item_count++;
             
             /* Remove the item from inventory */
             remove_item_from_inventory(state, item_ptr->name);

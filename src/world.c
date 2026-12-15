@@ -339,11 +339,6 @@ Location* get_location_by_id(int id) {
     return NULL;
 }
 
-/* Get current location from game state */
-Location* get_current_location(const GameState* state) {
-    const Location* current = &state->current_location;
-    return (Location*)current;
-}
 
 /**
  * Initialize random number generator (call once at startup)
@@ -450,12 +445,10 @@ void search_location(Location* loc) {
  * Called when player discovers a special zone or triggers an event
  */
 void spawn_random_item_at_player(GameState* state) {
-    Location* loc = get_current_location(state);
-
-    if (loc == NULL) return;
+    if (state->current_location_ptr == NULL) return;
 
     /* Only spawn if there's room for items */
-    if (loc->item_count >= MAX_ITEMS_PER_LOCATION) {
+    if (state->current_location_ptr->item_count >= MAX_ITEMS_PER_LOCATION) {
         printf("This area is already full of items!\n");
         return;
     }
@@ -464,16 +457,16 @@ void spawn_random_item_at_player(GameState* state) {
     int num_all_items = sizeof(ALL_ITEM_NAMES) / sizeof(ALL_ITEM_NAMES[0]);
     int random_idx = rand() % num_all_items;
 
-    Item* new_item = &loc->items[loc->item_count];
+    Item* new_item = &state->current_location_ptr->items[state->current_location_ptr->item_count];
     strcpy(new_item->name, ALL_ITEM_NAMES[random_idx]);
     strcpy(new_item->description, ALL_ITEM_DESCRIPTIONS[random_idx]);
     new_item->is_consumable = (rand() % 2 == 0) ? true : false;
-    new_item->id = loc->item_count;
+    new_item->id = state->current_location_ptr->item_count;
 
     /* Assign random item type */
     new_item->type = rand() % 6; /* Generic, Key, Weapon, Potion, Consumable */
 
-    loc->item_count++;
+    state->current_location_ptr->item_count++;
 
     printf("A mysterious %s appeared in your location!\n", ALL_ITEM_NAMES[random_idx]);
     printf("%s\n", ALL_ITEM_DESCRIPTIONS[random_idx]);

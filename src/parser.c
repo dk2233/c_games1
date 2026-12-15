@@ -34,6 +34,16 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
             state->inventory[state->inventory_count].type = item_ptr->type;
             state->inventory[state->inventory_count].target_door = item_ptr->target_door;
             state->inventory_count++;
+            
+            /* Remove item from location by shifting remaining items down */
+            for (int i = loc_idx; i < state->current_location.item_count - 1; i++) {
+                state->current_location.items[i] = state->current_location.items[i + 1];
+            }
+            state->current_location.item_count--;
+            
+            /* Reset the now-empty slot at the end to avoid stale data */
+            memset(&state->current_location.items[state->current_location.item_count], 0, sizeof(Item));
+            
             printf("You took %s.\n", item_name);
         } else {
             printf("%s is not in this location.\n", item_name);
@@ -51,6 +61,10 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
             state->current_location.items[state->current_location.item_count].type = item_ptr->type;
             state->current_location.items[state->current_location.item_count].target_door = item_ptr->target_door;
             state->current_location.item_count++;
+            
+            /* Remove the item from inventory */
+            remove_item_from_inventory(state, item_ptr->name);
+            
             printf("You dropped %s.\n", item_name);
         } else {
             printf("You do not have %s.\n", item_name);

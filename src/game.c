@@ -100,18 +100,11 @@ int add_item_to_inventory(GameState* state, const char* item_name) {
 /* Remove item from inventory by name */
 bool remove_item_from_inventory(GameState* state, const char* item_name) {
     char search_pattern[64];
-    /* Create lowercase pattern with wildcards for partial matching */
+    /* Create lowercase pattern for smart partial matching */
     strcpy(search_pattern, item_name);
     strlower(search_pattern);
     
-    /* Replace spaces and underscores with wildcards */
-    for (char* p = search_pattern; *p; p++) {
-        if (*p == ' ' || *p == '_') {
-            *p = '*';
-        }
-    }
-    
-    /* Build full wildcard pattern: *pattern* */
+    /* Build full wildcard pattern: *pattern* (as literal string for manual checking) */
     char full_pattern[MAX_STRING_LENGTH];
     strcpy(full_pattern, "*");
     strcat(full_pattern, search_pattern);
@@ -127,13 +120,37 @@ bool remove_item_from_inventory(GameState* state, const char* item_name) {
         /* Make item name lowercase for comparison */
         strlower(item_copy);
         
-        if (strstr(item_copy, full_pattern) != NULL) {
-            /* Shift remaining items down */
-            for (int j = i; j < state->inventory_count - 1; j++) {
-                state->inventory[j] = state->inventory[j + 1];
+        /* Smart matching: check if search_pattern exists in item_copy with boundary awareness */
+        {
+            char* match = strstr(item_copy, search_pattern);
+            if (match != NULL && strlen(search_pattern) > 0) {
+                int rel_pos = match - item_copy;
+                
+                /* Check boundary before (must be space/hyphen/_ or start of string for partial match, or exact match) */
+                bool is_exact = rel_pos == 0;
+                bool has_boundary_before = !is_exact && 
+                    (item_copy[rel_pos - 1] == ' ' || item_copy[rel_pos - 1] == '-' || item_copy[rel_pos - 1] == '_');
+                
+                /* Check boundary after */
+                int word_len = strlen(search_pattern);
+                bool is_end_of_string = rel_pos + word_len >= (int)strlen(item_copy);
+                bool has_boundary_after = !is_end_of_string && 
+                    (item_copy[rel_pos + word_len] == ' ' || item_copy[rel_pos + word_len] == '-' || item_copy[rel_pos + word_len] == '_');
+                
+                /* Accept if: exact match OR (partial match with boundaries on both sides) */
+                if (is_exact || (has_boundary_before && has_boundary_after)) {
+                    /* Shift remaining items down */
+                    for (int j = i; j < state->inventory_count - 1; j++) {
+                        state->inventory[j] = state->inventory[j + 1];
+                    }
+                    state->inventory_count--;
+                    
+                    /* Reset the now-empty slot at the end to avoid stale data */
+                    memset(&state->inventory[state->inventory_count], 0, sizeof(Item));
+                    
+                    return true;
+                }
             }
-            state->inventory_count--;
-            return true;
         }
     }
     return false;

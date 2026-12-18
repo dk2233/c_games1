@@ -96,11 +96,14 @@ void test_get_current_location(void) {
     memset(&state, 0, sizeof(GameState));
     init_game_state(&state);
     
-    const Location* current = get_current_location(&state);
+    /* Current location is now exposed via state fields (pointer + id) */
+    const Location* current = state.current_location_ptr;
     TEST_ASSERT(current != NULL, 
                "Current location should not be NULL");
     TEST_CHECK(strcmp(current->name, "Start Room") == 0, 
                "Should be at Start Room initially");
+    TEST_CHECK(state.current_location_id == 0, 
+               "Current location id should be 0");
 }
 
 /* ==========================================================================
@@ -114,7 +117,7 @@ void test_init_game_state(void) {
     memset(&state, 0, sizeof(GameState));
     init_game_state(&state);
     
-    TEST_CHECK(strcmp(state.current_location.name, "Start Room") == 0, 
+    TEST_CHECK(strcmp(state.current_location_ptr->name, "Start Room") == 0, 
               "Should start at Start Room");
     TEST_CHECK(state.inventory_count >= 0, 
                "Inventory count should be valid");
@@ -128,8 +131,10 @@ void test_move_player_north_valid(void) {
     
     move_player_north(&state);
     
-    TEST_ASSERT(state.current_location.name != NULL, 
+    TEST_ASSERT(state.current_location_ptr != NULL, 
                 "Should still have a valid location");
+    TEST_CHECK(state.current_location_id == 1, 
+               "Should have moved to North Hall (id 1)");
 }
 
 void test_move_player_south_invalid(void) {
@@ -141,7 +146,7 @@ void test_move_player_south_invalid(void) {
     /* Start room has no south exit initially */
     move_player_south(&state);
     
-    TEST_ASSERT(state.current_location.name != NULL, 
+    TEST_ASSERT(state.current_location_ptr != NULL, 
                 "Should handle invalid move gracefully");
 }
 
@@ -153,8 +158,10 @@ void test_move_player_east_valid(void) {
     
     move_player_east(&state);
     
-    TEST_CHECK(strcmp(state.current_location.name, "East Chamber") == 0, 
+    TEST_CHECK(strcmp(state.current_location_ptr->name, "East Chamber") == 0, 
               "Should have moved to East Chamber");
+    TEST_CHECK(state.current_location_id == 2, 
+               "Current location id should be 2");
 }
 
 void test_move_player_west_invalid(void) {
@@ -164,7 +171,7 @@ void test_move_player_west_invalid(void) {
     init_game_state(&state);
     
     move_player_west(&state);
-    TEST_ASSERT(state.current_location.name != NULL, 
+    TEST_ASSERT(state.current_location_ptr != NULL, 
                 "Should handle invalid move gracefully");
 }
 

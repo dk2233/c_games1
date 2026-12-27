@@ -72,13 +72,13 @@ int main(void) {
         } else if (strncmp(buffer, "debug", 5) == 0) {
             /* Debug: show all item distributions */
             debug_show_item_distribution();
-        } else if (strncmp(buffer, "n", 1) == 0) {
+        } else if (strcmp(buffer, "n") == 0) {
             parse_direction_command(&state, "north");
-        } else if (strncmp(buffer, "s", 1) == 0) {
+        } else if (strcmp(buffer, "s") == 0) {
             parse_direction_command(&state, "south");
-        } else if (strncmp(buffer, "e", 1) == 0) {
+        } else if (strcmp(buffer, "e") == 0) {
             parse_direction_command(&state, "east");
-        } else if (strncmp(buffer, "w", 1) == 0) {
+        } else if (strcmp(buffer, "w") == 0) {
             parse_direction_command(&state, "west");
         } else {
             printf("Unknown command. Try 'north', 'south', 'east', 'west', 'take <item>', 'drop <item>', 'inv', 'look', 'l', 'search', 'se', 'spawn', 'debug' or 'help'.\n");

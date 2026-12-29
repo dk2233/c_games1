@@ -6,6 +6,7 @@
 
 /* Parse direction command and execute movement */
 void parse_direction_command(GameState* state, const char* direction) {
+    //printf("length of string '%s' %lu\n",direction,strlen(direction));
     if (strcmp(direction, "north") == 0 || strcmp(direction, "n") == 0) {
         move_player_north(state);
     } else if (strcmp(direction, "south") == 0 || strcmp(direction, "s") == 0) {
@@ -69,7 +70,42 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
         } else {
             printf("You do not have %s.\n", item_name);
         }
-    } else {
+    } else if (strcmp(action, "use") == 0 || strcmp(action, "u") == 0) {
+        int inv_idx = find_item_in_inventory(state, item_name);
+        if (inv_idx != -1)
+        {
+            Item * item_ptr = &state->inventory[inv_idx];
+            if (item_ptr->is_consumable) {
+                printf("you have eaten %s\n", item_ptr->name);
+                remove_item_from_inventory(state, item_ptr->name);
+            }
+
+        }
+    
+    }
+    else if ((strcmp(action, "eat") == 0) || (strcmp(action, "consume") == 0)) {
+        printf("item name '%s'\n",item_name);
+        int inv_idx = find_item_in_inventory(state, item_name);
+        if (inv_idx != -1)
+        {
+            Item * item_ptr = &state->inventory[inv_idx];
+            if (item_ptr->is_consumable) {
+                printf("you have eaten %s\n", item_ptr->name);
+                remove_item_from_inventory(state, item_ptr->name);
+            }
+            else 
+            {
+                printf("You cannot eat %s \n",item_ptr->name);
+            }
+
+        }
+        else 
+        {
+            printf("You do not have %s\n",item_name);
+        }
+    
+    }
+    else {
         printf("Unknown action: %s\n", action);
     }
 }

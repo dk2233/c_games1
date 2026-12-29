@@ -25,6 +25,13 @@ typedef enum {
     ITEM_TYPE_CONSUMABLE
 } ItemType;
 
+typedef enum {
+    ITEM_NORTH = 0,
+    ITEM_SOUTH,
+    ITEM_EAST, 
+    ITEM_WEST,
+
+} ItemOpenExitType;
 /* Extended item structure with types and door targets */
 typedef struct {
     char name[MAX_STRING_LENGTH];
@@ -32,7 +39,7 @@ typedef struct {
     bool is_consumable;
     int id;
     ItemType type;        /* Generic, Key, Weapon, Potion, Consumable */
-    int target_door;      /* -1 = none, 0=N, 1=S, 2=E, 3=W (for keys) */
+    ItemOpenExitType target_door;      /* -1 = none, 0=N, 1=S, 2=E, 3=W (for keys) */
 } Item;
 
 /* Location structure definition */

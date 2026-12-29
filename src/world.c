@@ -12,7 +12,8 @@ static const char* ALL_ITEM_NAMES[] = {
     "Iron Key", "Old Map", "Blue Potion", "Steel Sword", "Wooden Shield",
     "Gold Coin", "Mysterious Book", "Red Rose", "Heavy Stone", "Broken Mirror",
     "Oil Lamp", "Thick Rope", "Lockpick Tool", "Crumpled Note", "Sparkling Gem",
-    "Rusty Dagger", "Magic Wand", "Ancient Scroll", "Silver Necklace", "Crystal Orb"
+    "Rusty Dagger", "Magic Wand", "Ancient Scroll", "Silver Necklace", "Crystal Orb",
+    "Bread"
 };
 
 static const char* ALL_ITEM_DESCRIPTIONS[] = {
@@ -35,7 +36,8 @@ static const char* ALL_ITEM_DESCRIPTIONS[] = {
     "A magical wand humming with energy.",
     "An ancient scroll with forgotten knowledge.",
     "A silver necklace with an emerald pendant.",
-    "A crystal orb containing strange visions."
+    "A crystal orb containing strange visions.",
+    "A home made bread. Delicious."
 };
 
 /**
@@ -102,7 +104,7 @@ void init_world_data(void) {
     g_locations[loc_id].exit_south = 0;   /* Back to Start Room */
     g_locations[loc_id].exit_east = 6;    /* Kitchen */
     g_locations[loc_id].exit_west = -1;   /* Solid wall */
-    g_locations[loc_id].item_count = 2;   /* Has items */
+    g_locations[loc_id].item_count = 3;   /* Has items */
     
     /* Item 0: Iron Key - opens blocked north door in East Chamber */
     strcpy(g_locations[loc_id].items[0].name, "Iron Key");
@@ -113,6 +115,7 @@ void init_world_data(void) {
     g_locations[loc_id].items[0].is_consumable = false;
     g_locations[loc_id].items[0].id = 0;
     g_locations[loc_id].items[0].type = ITEM_TYPE_KEY;
+    g_locations[loc_id].items[0].target_door = ITEM_NORTH;
     /* Item 1: Old Map - reveals secret passage */
     strcpy(g_locations[loc_id].items[1].name, "Old Map");
     strcpy(g_locations[loc_id].items[1].description, 
@@ -121,6 +124,12 @@ void init_world_data(void) {
     g_locations[loc_id].items[1].is_consumable = false;
     g_locations[loc_id].items[1].id = 1;
     g_locations[loc_id].items[1].type = ITEM_TYPE_GENERIC;
+
+    strcpy(g_locations[loc_id].items[2].name, ALL_ITEM_NAMES[20]);
+    strcpy(g_locations[loc_id].items[2].description, ALL_ITEM_DESCRIPTIONS[20]);
+    g_locations[loc_id].items[2].is_consumable = true;
+    g_locations[loc_id].items[2].id = 2;
+    g_locations[loc_id].items[2].type = ITEM_TYPE_CONSUMABLE;
     
     loc_id++;
     

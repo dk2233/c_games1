@@ -193,5 +193,7 @@ void display_help(void) {
     printf("  drop <item>, put <item>   - Drop item\n");
     printf("  spawn                     - Create random items\n");
     printf("  debug                     - Show item distribution\n");
+    printf("  eat\\consume              - Eat item \n");
+    printf("  use                       - Use item \n");
     printf("  help, ?                   - Show this help\n");
 }

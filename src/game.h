@@ -1,7 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "world.h"
+#include "game_types.h"
 
 /* Initialize game state */
 void init_game_state(GameState* state);

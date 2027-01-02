@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "tools.h"
+#include "items.h"
 
 /* Parse direction command and execute movement */
 void parse_direction_command(GameState* state, const char* direction) {
@@ -75,10 +76,7 @@ void parse_item_command(GameState* state, const char* action, const char* item_n
         if (inv_idx != -1)
         {
             Item * item_ptr = &state->inventory[inv_idx];
-            if (item_ptr->is_consumable) {
-                printf("you have eaten %s\n", item_ptr->name);
-                remove_item_from_inventory(state, item_ptr->name);
-            }
+            use_item(state, item_ptr);
 
         }
     

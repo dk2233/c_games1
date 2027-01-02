@@ -3,11 +3,16 @@
 
 #include <ctype.h>
 #include <stdio.h>
+#include "game_types.h"
 
-#define WORDS_NUMBERS  (4)
 
-#define CMD_IDX (0)
-#define SECOND_WORD  (1)
+/* Get location by ID - returns pointer to global locations array */
+static inline Location* get_location_by_id(int id) {
+    if (id >= 0 && id < MAX_LOCATIONS) {
+        return &g_locations[id];
+    }
+    return NULL;
+}
 /* Convert string to lowercase for comparison */
 static inline void strlower(char* str) {
     char* p = str;

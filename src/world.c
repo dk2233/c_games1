@@ -86,7 +86,7 @@ void init_world_data(void) {
     strcpy(g_locations[loc_id].description, 
         "You find yourself in a small start room. A wooden door looms to the north.\n"
         "Another door stands eastward. The passage south descends into darkness.\n"
-        "Your inventory is empty.");
+        );
     g_locations[loc_id].exit_north = 1;   /* North Hall */
     g_locations[loc_id].exit_south = 7;   /* Basement */
     g_locations[loc_id].exit_east = 2;    /* East Chamber */
@@ -340,13 +340,6 @@ void init_world_data(void) {
     g_locations[loc_id].item_count = 0;
 }
 
-/* Get location by ID - returns pointer to global locations array */
-Location* get_location_by_id(int id) {
-    if (id >= 0 && id < MAX_LOCATIONS) {
-        return &g_locations[id];
-    }
-    return NULL;
-}
 
 
 /**

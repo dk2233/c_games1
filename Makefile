@@ -11,7 +11,7 @@ all: $(TARGET)
 
 # Main game executable
 $(TARGET): $(SRCDIR)/main.c $(SRCDIR)/game.c $(SRCDIR)/world.c $(SRCDIR)/parser.c
-	$(CC) $(CFLAGS) -I$(SRCDIR) -o $@ $(SRCDIR)/main.c $(SRCDIR)/game.c $(SRCDIR)/world.c $(SRCDIR)/parser.c
+	$(CC) $(CFLAGS) -I$(SRCDIR) -o $@ $(SRCDIR)/main.c $(SRCDIR)/game.c $(SRCDIR)/world.c $(SRCDIR)/parser.c $(SRCDIR)/items.c
 
 # Test suite (includes test_functions with all source files)
 $(TEST_TARGET): $(SRCDIR)/game.c $(SRCDIR)/world.c $(SRCDIR)/parser.c tests/test_functions.c
